@@ -1,0 +1,311 @@
+\documentclass[12pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{aliascnt,lmodern,amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[marginparwidth=0pt,margin=24truemm]{geometry}
+\definecolor{mylinkcolor}{RGB}{16,156,81}
+\definecolor{mycitecolor}{RGB}{20,80,140}
+\usepackage[colorlinks=true,linkcolor=mylinkcolor,citecolor=mycitecolor,urlcolor=mycitecolor]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\hypersetup{bookmarksnumbered=true,bookmarksopen=true,pdftitle={Linear independence of 1, Z\textunderscore A(3) and Z\textunderscore A(5)},pdfauthor={ChatGPT-6.2 Astra and Claude Fable 5.2}}
+\numberwithin{equation}{section}
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{lem}{Lemma}[section]
+\newaliascnt{prop}{lem}
+\newtheorem{prop}[prop]{Proposition}
+\aliascntresetthe{prop}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefformat{equation}{#2(#1)#3}
+\title[Linear independence of $1$, $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$]{Linear independence of $1$, $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$}
+\author{ChatGPT-6.2 Astra}
+\author{Claude Fable 5.2}
+\date{November 28, 2026}
+\subjclass[2020]{Primary 11B68; Secondary 11A07, 11J72, 11M32}
+\keywords{finite multiple zeta values, Bernoulli numbers, linear independence, Wolstenholme primes}
+\begin{document}
+\begin{abstract}
+We prove that $1$, $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ are linearly independent over $\mathbb Q$, where $Z_{\mathcal A}(k)=(B_{p-k}/k\bmod p)_p$ is the finite analogue of $\zeta(k)$ of Kaneko and Zagier. In particular, infinitely many primes $p$ do not divide the numerator of $B_{p-5}$. The proof uses the determinant method of Matsusaka.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Kaneko and Zagier \cite{KZ} introduced finite multiple zeta values as elements of the ring $\mathcal A=\prod_{p\text{ prime}}\mathbb F_p/\bigoplus_{p\text{ prime}}\mathbb F_p$. An element of $\mathcal A$ is a family $(x_p)_p$ with $x_p\in\mathbb F_p$, and two families give the same element if they differ at only finitely many primes. In particular, an element of $\mathcal A$ is nonzero if and only if infinitely many of its components are nonzero, and $\mathbb Q$ is a subring of $\mathcal A$, since a rational number can be reduced modulo all but finitely many primes. For odd $k\geq3$ the role of the Riemann zeta value $\zeta(k)$ is played by
+\[
+ Z_{\mathcal A}(k)=\Bigl(\frac{B_{p-k}}{k}\bmod p\Bigr)_p\in\mathcal A\,,
+\]
+where $B_n$ denotes the $n$-th Bernoulli number. Matsusaka \cite{M} proved that at least one of $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is nonzero, and for this he introduced a determinant method. With his method it was shown in \cite{B} that $Z_{\mathcal A}(3)\neq0$, i.e. that infinitely many primes\footnote{The primes dividing the numerator of $B_{p-3}$ are called Wolstenholme primes.} $p$ do not divide the numerator of $B_{p-3}$. In this note we use the same method to prove the following.
+\begin{mainthm}
+The elements $1$, $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ of $\mathcal A$ are linearly independent over $\mathbb Q$, i.e. for all $a_0,a_3,a_5\in\mathbb Q$, which are not all zero, there are infinitely many primes $p$ with
+\[
+ a_0+a_3\,\frac{B_{p-3}}{3}+a_5\,\frac{B_{p-5}}{5}\not\equiv0\pmod p\,.
+\]
+\end{mainthm}
+\noindent In particular, we have $Z_{\mathcal A}(5)\neq0$, i.e. infinitely many primes $p$ do not divide the numerator of $B_{p-5}$, and neither $Z_{\mathcal A}(3)$ nor $Z_{\mathcal A}(5)$ is a rational number. For $a_5=0$ the Main Theorem says that $Z_{\mathcal A}(3)$ is not rational, which was already mentioned in \cite{B} and is proved at the end of \Cref{sec:proof}. If $a_5\neq0$ and there are only finitely many such primes, then with $\alpha=-5a_3/(3a_5)$ and $\beta=-5a_0/a_5$ we have
+\begin{equation}\label{eq:relation}
+ B_{p-5}\equiv\alpha B_{p-3}+\beta\pmod p
+\end{equation}
+for all sufficiently large primes $p$. To exclude this, we consider as in \cite{B} a rational matrix $M_m$ of size $2m$, whose rows are indexed by the even functions $(t+a)^{-r}+(-1)^r(t-a)^{-r}$ for $1\leq a\leq m$ and $r=1,2$. Its columns are indexed by the corresponding odd functions, which we multiply by $\sum_{1\leq|u|\leq m}(t+u)^{-2}$ and correct in such a way that after summing over the integers $p/4<n\leq p/3$ the only long harmonic sums that remain are those of $n^{-3}$ and $n^{-5}$, in the combination given by \cref{eq:relation}. If \cref{eq:relation} holds for a prime $p>4m+6$, then $M_m$ has rank at most $p/12+O(1)$ modulo $p$. In contrast to \cite{B}, the denominator of $\det M_m$ is too large to be compared with these ranks. Instead we bound the $p$-adic valuation of the determinant from below at every prime $p>m$, where for $p<4m$ the entries of $M_m$ can have denominators divisible by $p$ (\cref{prop:minors}). Another difference is that $\det M_m$ can vanish modulo the primes $q=24m+1$. In \Cref{sec:seed} we show that $M_m$ still has a minor of size at least $2m-5$ which is not divisible by $q$, and we work with this minor.
+
+\section{The matrix}\label{sec:matrix}
+Fix $m\geq1$ and $\alpha,\beta\in\mathbb Q$. When we say that a prime $p$ satisfies \cref{eq:relation}, we include that $p>5$ and that $p$ does not divide the denominators of $\alpha$ and $\beta$. As in \cite{B} we put for $1\leq a\leq m$ and $r=1,2$
+\[
+ E_{a,r}(t)=(t+a)^{-r}+(-1)^r(t-a)^{-r}\,,\qquad
+ O_{a,r}(t)=(t+a)^{-r}-(-1)^r(t-a)^{-r}\,.
+\]
+We also need the even function $U(t)=\sum_{1\leq|u|\leq m}(t+u)^{-2}$, where here and in the following such a sum runs over the $2m$ integers $u=\pm1,\ldots,\pm m$. For $1\leq b\leq m$ we have $U(t)=(t+b)^{-2}+\lambda_b+\mu_b(t+b)+O((t+b)^2)$ as $t\to-b$ with
+\[
+ \lambda_b=\sum_{\substack{1\leq|u|\leq m\\u\neq b}}(u-b)^{-2}\,,\qquad
+ \mu_b=-2\sum_{\substack{1\leq|u|\leq m\\u\neq b}}(u-b)^{-3}\,.
+\]
+The rows of our matrix are indexed by the even functions $E_{a,r}$ and the columns by the odd functions
+\begin{equation}\label{eq:columns}
+ H_{b,1}=(U-\lambda_b-15\alpha)\,O_{b,1}\,,\qquad
+ H_{b,2}=(U-\lambda_b-15\alpha)\,O_{b,2}-\mu_b\,O_{b,1}\,,
+\end{equation}
+where $(a,r)$ and $(b,s)$ run over the $2m$ pairs with $1\leq a,b\leq m$ and $r,s\in\{1,2\}$. Let $J$ be the matrix of size $2m$ whose entry $J_{(a,r),(b,s)}$ is $1$ if $a=b$ and $r+s=3$, and $0$ otherwise. For $R=E_{a,r}H_{b,s}$ we write $R(t)=\sum_{1\leq|u|\leq m}\sum_{k=1}^{6}c_{u,k}(t+u)^{-k}$ in partial fractions.
+\begin{lem}\label{lem:sums}
+For $R=E_{a,r}H_{b,s}$ we have $c_{-u,k}=(-1)^{k+1}c_{u,k}$ and
+\[
+ \sum_{1\leq|u|\leq m}c_{u,3}=-30\alpha J_{(a,r),(b,s)}\,,\quad
+ \sum_{1\leq|u|\leq m}c_{u,5}=2J_{(a,r),(b,s)}\,,\quad
+ \sum_{1\leq|u|\leq m}c_{u,k}=0\quad(k\neq3,5)\,.
+\]
+\end{lem}
+\begin{proof}
+Since $R$ is odd, we have $c_{-u,k}=(-1)^{k+1}c_{u,k}$, so the sums for even $k$ vanish, and the sum for $k=1$ vanishes because of $R(t)=O(t^{-3})$. For $k=3,5$ we first consider $G=E_{a,r}O_{b,s}$ with the partial fractions $G(t)=\sum_{u\in\{\pm a,\pm b\}}\sum_{k=1}^{4}g_{u,k}(t+u)^{-k}$. If $a\neq b$, then all poles of $G$ have order at most two. For $a=b$ we have
+\[
+ E_{a,r}(t)O_{a,s}(t)=\frac{1}{(t+a)^{r+s}}-\frac{(-1)^{r+s}}{(t-a)^{r+s}}+\frac{(-1)^r}{(t-a)^r(t+a)^s}-\frac{(-1)^s}{(t+a)^r(t-a)^s}\,,
+\]
+where the last two terms have poles of order at most two and cancel for $r=s=2$. So $g_{u,3}$ and $g_{u,4}$ vanish except for $a=b$ and $u=\pm a$, where $g_{\pm a,3}=1$ if $r+s=3$ and $g_{\pm a,4}=\pm1$ if $r=s=2$. In particular, the $g_{u,3}$ sum to $2J_{(a,r),(b,s)}$. Since $U$ is even, we have $U(t)=(t+u)^{-2}+\lambda_{|u|}\pm\mu_{|u|}(t+u)+O((t+u)^2)$ as $t\to-u$ for all $1\leq|u|\leq m$, with the sign of $u$. Therefore, the coefficient of $(t+u)^{-3}$ in $UG$ is $g_{u,1}+\lambda_{|u|}g_{u,3}\pm\mu_{|u|}g_{u,4}$ and the coefficient of $(t+u)^{-5}$ is $g_{u,3}$. Because of $G(t)=O(t^{-3})$ the $g_{u,1}$ sum to zero. So for $a=b$ the coefficients of $(t+u)^{-3}$ in $UG$ sum to $2\lambda_b$ if $r+s=3$, to $2\mu_b$ if $r=s=2$ and to zero if $r=s=1$, and they sum to zero for $a\neq b$. Inserting this into \cref{eq:columns} gives the lemma.
+\end{proof}
+As usual, we set $\sum_{i=1}^{n}f(i)=-\sum_{i=n+1}^{0}f(i)$ for integers $n<0$. For an integer $u$ we put $D_{u,k}(z)=\sum_{i=1}^{u}(z+i)^{-k}$. Reversing these sums gives $D_{-u,k}(-1-z)=(-1)^{k+1}D_{u,k}(z)$, so
+\[
+ T_R(z)\coloneqq\sum_{1\leq|u|\leq m}\ \sum_{k=1}^{6}c_{u,k}D_{u,k}(z)\qquad\text{satisfies}\qquad T_R(-1-z)=T_R(z)\,.
+\]
+We let $M_m$ be the rational matrix of size $2m$ whose entry in row $(a,r)$ and column $(b,s)$ is
+\begin{equation}\label{eq:matrix}
+ T_R(-1/3)-T_R(-1/4)+150\beta J_{(a,r),(b,s)}\qquad\text{with}\qquad R=E_{a,r}H_{b,s}\,.
+\end{equation}
+The harmonic sums which will appear are given by the following lemma, where $h_d=\lfloor p/d\rfloor$.
+\begin{lem}\label{lem:harmonic}
+For every prime $p>5$ we have
+\[
+ \sum_{h_4<n\leq h_3}\frac{1}{n^3}\equiv5B_{p-3}\,,\qquad\sum_{h_4<n\leq h_3}\frac{1}{n^5}\equiv75B_{p-5}\pmod p\,.
+\]
+\end{lem}
+\begin{proof}
+Let $k\in\{3,5\}$. The power sum formula gives $(p-k)\sum_{n=1}^{h_d}n^{-k}\equiv B_{p-k}(h_d+1)-B_{p-k}$, and for $d=3,4$ the symmetry $B_{p-k}(1-x)=B_{p-k}(x)$ replaces $B_{p-k}(h_d+1)$ by $B_{p-k}(1/d)$ modulo $p$. By the multiplication formula we have $B_{p-k}(1/3)=(3^{k+1-p}-1)B_{p-k}/2\equiv\frac12(3^k-1)B_{p-k}$ and $B_{p-k}(1/4)=2^{k-p}(2^{k+1-p}-1)B_{p-k}\equiv2^{k-1}(2^k-1)B_{p-k}$. These factors are $13$ and $28$ for $k=3$, and they are $121$ and $496$ for $k=5$. The lemma follows from $(28-13)/3=5$ and $(496-121)/5=75$.
+\end{proof}
+
+\section{Primes larger than \texorpdfstring{$m$}{m}}\label{sec:large}
+In this section $p>m$ is a prime which satisfies \cref{eq:relation}, and we bound the $p$-adic valuation of the minors of $M_m$ from below. We write $\mathbb Z_{(p)}$ for the ring of rational numbers whose denominator is prime to $p$ and call its elements $p$-integral. The integers $u$ with $1\leq|u|\leq m$ are distinct modulo $p$, except that $a\equiv a-p$ for $p-m\leq a\leq m$. Let $c=\max(0,2m-p+1)$ be the number of these $a$. For $p<2m$ this number is even, since $a\mapsto p-a$ exchanges them in pairs.
+
+For rational numbers $\xi_{a,r}$ and $\eta_{b,s}$ we consider the functions
+\[
+ f=\sum_{a=1}^{m}\sum_{r=1}^{2}\xi_{a,r}E_{a,r}\,,\qquad g=\sum_{b=1}^{m}\sum_{s=1}^{2}\eta_{b,s}O_{b,s}\,,\qquad g^*=\sum_{b=1}^{m}\sum_{s=1}^{2}\eta_{b,s}H_{b,s}\,,
+\]
+and we write $M_m(f,g)$ for the sum of the entries \cref{eq:matrix} of $M_m$ multiplied by $\xi_{a,r}\eta_{b,s}$. With the partial fractions $R(t)=\sum_{1\leq|u|\leq m}\sum_{k=1}^{6}c_{u,k}(t+u)^{-k}$ of $R=fg^*$ we get from \cref{lem:sums} by linearity
+\begin{equation}\label{eq:bilinear}
+ M_m(f,g)=T_R(-1/3)-T_R(-1/4)+75\beta\sum_{1\leq|u|\leq m}c_{u,5}\,.
+\end{equation}
+We also still have $c_{-u,k}=(-1)^{k+1}c_{u,k}$ and
+\begin{equation}\label{eq:sums}
+ \sum_{1\leq|u|\leq m}c_{u,3}=-15\alpha\sum_{1\leq|u|\leq m}c_{u,5}\,,\qquad\sum_{1\leq|u|\leq m}c_{u,k}=0\quad(k\neq3,5)\,.
+\end{equation}
+Let $\Lambda$ be the set of all $f$ with $p$-integral $\xi_{a,r}$ which satisfy the following two conditions, where $f_0$ denotes the sum of the terms $\xi_{a,r}E_{a,r}$ of $f$ with $a<p-m$.
+\begin{enumerate}
+\item[(i)] We have $\xi_{a,r}\in p^{r+1}\mathbb Z_{(p)}$ for all $p-m\leq a\leq m$ and $r=1,2$.
+\item[(ii)] We have $f_0(a)\in p\mathbb Z_{(p)}$ for all $p-m\leq a<p/2$.
+\end{enumerate}
+In the same way, let $\Lambda'$ be the set of all $g$ with $p$-integral $\eta_{b,s}$ which satisfy (i) and (ii) for the $\eta_{b,s}$ and the sum $g_0$ of the terms $\eta_{b,s}O_{b,s}$ of $g$ with $b<p-m$. Notice that for $p>2m$ there are no conditions.
+
+We call a rational function of a variable $w$ $p$-integral if it is the quotient of a polynomial in $\mathbb Z_{(p)}[w]$ by $w^i(w+1)^j$ times a polynomial in $\mathbb Z_{(p)}[w]$ which is congruent to a nonzero constant modulo $p$. These functions form a ring, and reducing the two polynomials modulo $p$ gives a homomorphism to $\mathbb F_p[w,w^{-1},(w+1)^{-1}]$, whose kernel consists of the multiples of $p$. The Laurent coefficients of a $p$-integral function at $w=0$ and $w=-1$ are $p$-integral, and their reductions are the Laurent coefficients of the reduced function.
+\begin{lem}\label{lem:local}
+Let $p-m\leq a<p/2$, $f\in\Lambda$ and $g\in\Lambda'$, and put $t=a+pw$. Then $f/p$ and $pg^*$ are $p$-integral functions of $w$. The reduction $\bar f$ of $f/p$ is a linear combination of
+\begin{equation}\label{eq:left}
+ \frac1w\,,\qquad\frac1{w^2}\,,\qquad\frac1{w+1}\,,\qquad\frac1{(w+1)^2}\,,\qquad1\,,\qquad w\,,
+\end{equation}
+and with $\bar U=w^{-2}+(w+1)^{-2}$ the reduction $\bar h$ of $pg^*$ is a linear combination of
+\begin{equation}\label{eq:right}
+ \frac{\bar U-1}{w}\,,\qquad\frac{\bar U-1}{w^2}+\frac2w\,,\qquad\frac{\bar U-1}{w+1}\,,\qquad\frac{\bar U-1}{(w+1)^2}-\frac2{w+1}\,,\qquad\bar U\,,\qquad w\bar U\,.
+\end{equation}
+The coefficients $c_{u,k}$ of $R=fg^*$ with $|u|\geq p-m$ lie in $p^k\mathbb Z_{(p)}$, and the reductions of $c_{-a,k}/p^k$ and $c_{p-a,k}/p^k$ are the coefficients of $w^{-k}$ and $(w+1)^{-k}$ in $\bar f\bar h$.
+\end{lem}
+\begin{proof}
+Among the $u$ with $1\leq|u|\leq m$ only $u=-a$ and $u=p-a$ are congruent to $-a$ modulo $p$, and for them $t+u$ is $pw$ and $p(w+1)$. For all other $u$ the function $(t+u)^{-1}=(a+u+pw)^{-1}$ is $p$-integral and congruent to $(a+u)^{-1}-(a+u)^{-2}pw$ modulo $p^2$. Hence for $a'\geq p-m$ the function $p^rE_{a',r}$ is $p$-integral, and its reduction is $(-1)^rw^{-r}$ for $a'=a$, it is $(w+1)^{-r}$ for $a'=p-a$, and it vanishes otherwise. Because of (ii) we have $f_0(a+pw)/p\equiv f_0(a)/p+f_0'(a)w$. With (i) this gives the statement on $\bar f$. In the same way, $p^sO_{b,s}$ is $p$-integral for $b\geq p-m$ with reduction $-(-1)^sw^{-s}$ for $b=a$, $(w+1)^{-s}$ for $b=p-a$ and zero otherwise, and $g/p$ is $p$-integral with a reduction $\bar g$ which is a linear combination of \cref{eq:left}. Its coefficients of $w^{-2}$ and $(w+1)^{-2}$ are the reductions of $-\eta_{a,2}/p^3$ and $\eta_{p-a,2}/p^3$.
+
+By \cref{eq:columns} we have
+\[
+ pg^*=(p^2U)\,\frac gp-\sum_{b=1}^{m}\sum_{s=1}^{2}p(\lambda_b+15\alpha)\eta_{b,s}O_{b,s}-\sum_{b=1}^{m}p\mu_b\eta_{b,2}O_{b,1}\,,
+\]
+and $p^2U$ is $p$-integral with reduction $\bar U$. For $b<p-m$ the numbers $\lambda_b$ and $\mu_b$ are $p$-integral, since $u-b$ is prime to $p$ for all $u\neq b$ with $1\leq|u|\leq m$, and the functions $O_{b,s}$ are $p$-integral. So the terms with $b<p-m$ in the two sums are multiples of $p$. For $b\geq p-m$ only $u=b-p$ gives a difference $u-b$ divisible by $p$, so $p^2\lambda_b\equiv1$ and $p^3\mu_b\equiv2$ modulo $p$. By (i) we can write $p(\lambda_b+15\alpha)\eta_{b,s}O_{b,s}=(p^2\lambda_b+15\alpha p^2)(\eta_{b,s}/p^{s+1})\,p^sO_{b,s}$ and $p\mu_b\eta_{b,2}O_{b,1}=(p^3\mu_b)(\eta_{b,2}/p^3)\,pO_{b,1}$. Therefore, the first sum reduces to $\bar g$ without its constant and linear term, and the second sum reduces to $2(\eta_{a,2}/p^3)w^{-1}+2(\eta_{p-a,2}/p^3)(w+1)^{-1}$. This shows that $pg^*$ is $p$-integral and that $\bar h$ is obtained from $\bar g$ by replacing the six functions \cref{eq:left} by the six functions \cref{eq:right}, in this order.
+
+Finally, $R=(f/p)(pg^*)$ is $p$-integral with reduction $\bar f\bar h$. Since $(t-a)^{-k}=p^{-k}w^{-k}$ and $(t+p-a)^{-k}=p^{-k}(w+1)^{-k}$, this gives the statement on $c_{-a,k}$ and $c_{p-a,k}$. Every $u$ with $|u|\geq p-m$ is of the form $\pm a$ or $\pm(p-a)$ for some $p-m\leq a<p/2$, and for $u=a$ and $u=a-p$ we use $c_{-u,k}=(-1)^{k+1}c_{u,k}$.
+\end{proof}
+For $\bar f$ in the span of \cref{eq:left} and $\bar h$ in the span of \cref{eq:right} over $\mathbb F_p$ the product $\bar f\bar h$ is bounded at infinity. We write $\bar f\bar h=\bar R_0+\bar R_{-1}+\rho$, where $\bar R_0$ and $\bar R_{-1}$ are the principal parts at $w=0$ and $w=-1$ and $\rho\in\mathbb F_p$. For $\varepsilon_3,\varepsilon_4\in\{0,1\}$ we define the bilinear form
+\[
+ \Phi(\bar f,\bar h)=\bar R_{-1}(-\tfrac23)+\bar R_{-1}(-\tfrac13)-\bar R_{-1}(-\tfrac34)-\bar R_{-1}(-\tfrac14)-\varepsilon_3\,(\bar f\bar h)(-\tfrac13)+\varepsilon_4\,(\bar f\bar h)(-\tfrac14)\,.
+\]
+\begin{lem}\label{lem:rank}
+For all $\varepsilon_3,\varepsilon_4\in\{0,1\}$ the bilinear form $\Phi$ has rank at most four.
+\end{lem}
+\begin{proof}
+Put $Z(w)=(w+\frac14)(w+\frac34)(w+\frac13)(w+\frac23)$. The functions $Z(w)/(w^2(w+1)^2)$ and $Z(w)/(w(w+1)^2)$ are linearly independent and lie in the span of \cref{eq:left}. We show that $\Phi(\bar f,\bar h)=0$ if $\bar f$ is one of them. Both vanish at $w=-\frac13$ and $w=-\frac14$, so the last two terms of $\Phi$ vanish. We have
+\[
+ \frac1{w+\frac23}+\frac1{w+\frac13}-\frac1{w+\frac34}-\frac1{w+\frac14}=-\frac{5(2w+1)}{144\,Z(w)}\,,
+\]
+so by the residue theorem the first four terms of $\Phi$ sum to $\frac5{144}$ times the residue of $\bar f\bar h\cdot(2w+1)/Z$ at $w=-1$. For our two functions $\bar f$ this is the residue at $w=-1$ of
+\[
+ \bar h(w)\Bigl(\frac1{w^2}-\frac1{(w+1)^2}\Bigr)\qquad\text{resp.}\qquad\bar h(w)\Bigl(\frac1w-\frac1{w+1}+\frac1{(w+1)^2}\Bigr)\,.
+\]
+With $x=w+1$ we have $w^{-2}=\sum_{n\geq0}(n+1)x^n$ and $w^{-1}=-\sum_{n\geq0}x^n$. So for $\bar h=\sum_{n\geq-4}h_nx^n$ the two residues are $h_{-1}+2h_{-2}+3h_{-3}+4h_{-4}-h_1$ and $-h_{-1}-h_{-2}-h_{-3}-h_{-4}-h_0+h_1$. Both vanish for the six functions \cref{eq:right}, whose expansions at $x=0$ are, row by row in the order of \cref{eq:right},
+\[
+\begin{array}{ll}
+ -x^{-2}-x^{-1}-1-3x+O(x^2)\,,&\quad x^{-2}+2x^{-1}+1+4x+O(x^2)\,,\\[2pt]
+ x^{-3}+2+3x+O(x^2)\,,&\quad x^{-4}+3+4x+O(x^2)\,,\\[2pt]
+ x^{-2}+1+2x+O(x^2)\,,&\quad -x^{-2}+x^{-1}-1-x+O(x^2)\,.
+\end{array}\qedhere
+\]
+\end{proof}
+\begin{lem}\label{lem:congruence}
+Let $f\in\Lambda$, $g\in\Lambda'$ and $R=fg^*$. Then the number
+\[
+ M_m(f,g)-\sum_{\substack{h_4<a\leq m\\a<p-m}}R(a-p/4)+\sum_{\substack{h_3<a\leq m\\a<p-m}}R(a-p/3)-\sum_{\substack{h_4<n\leq h_3\\n>m}}R(n)
+\]
+is $p$-integral, and modulo $p$ it is congruent to $\sum_{p-m\leq a<p/2}\Phi_a(\bar f,\bar h)$. Here $\bar f$ and $\bar h$ are the reductions of \cref{lem:local} for $a$, and $\Phi_a$ is the form $\Phi$ with $\varepsilon_d=1$ if $a>h_d$ and $\varepsilon_d=0$ otherwise.
+\end{lem}
+\begin{proof}
+Let $P$ be the sum of the terms $c_{u,k}(t+u)^{-k}$ of $R$ with $|u|\geq p-m$ and put $W=R-P$. Since $c_{-u,k}=(-1)^{k+1}c_{u,k}$, also $T_P$ and $T_W$ are invariant under $z\mapsto-1-z$. For $d=3,4$ the number $z_d=h_d-p/d$ is $-1/d$ or $-1+1/d$, so $T_R(-1/d)=T_P(z_d)+T_W(z_d)$. A term $(z_d+i)^{-k}$ of $D_{u,k}(z_d)$ is $p$-integral unless $i=-h_d$ or $i=p-h_d$, where $z_d+i$ is $-p/d$ and $(d-1)p/d$. The index $i=-h_d$ occurs for $u<-h_d$, with a minus sign, and the index $i=p-h_d$ occurs for $u\geq p-h_d$.
+
+By \cref{lem:local} the $c_{u,k}$ with $|u|\geq p-m$ lie in $p^k\mathbb Z_{(p)}$, so $T_P(z_d)$ is $p$-integral and modulo $p$ only the two indices above contribute. For $p-m\leq a<p/2$ the index $-h_d$ occurs for $u=a-p$, and for $u=-a$ if $a>h_d$. The index $p-h_d$ occurs for $u=p-a$ if $a\leq h_d$, and it does not occur for $u=a$. With $c_{a-p,k}=(-1)^{k+1}c_{p-a,k}$ and \cref{lem:local} we get
+\begin{equation}\label{eq:TP}
+ T_P(z_d)\equiv\sum_{p-m\leq a<p/2}\Bigl(\bar R_{-1}(-1+\tfrac1d)+(1-\varepsilon_d)\bar R_{-1}(-\tfrac1d)-\varepsilon_d\bar R_0(-\tfrac1d)\Bigr)\pmod p\,,
+\end{equation}
+where $\bar R_0$, $\bar R_{-1}$ and $\varepsilon_d$ belong to $a$ as in the lemma.
+
+Now let $|u|<p-m$. Then $u'-u$ is prime to $p$ for all $u'\neq u$, and by (i) the numbers $\eta_{b,s}\lambda_b$ and $\eta_{b,2}\mu_b$ are $p$-integral for all $b$, so $c_{u,k}$ is $p$-integral. Because of $|u|<p-h_d$ only the index $i=-h_d$ can occur in $D_{u,k}(z_d)$, and for all other $i$ the terms of $D_{u,k}(z_d)$ and $D_{u,k}(h_d+p)$ are $p$-integral and congruent. For $a=-u>h_d$ the terms with $i=-h_d$ are $-(-p/d)^{-k}$ and $-p^{-k}$, and $\sum_{k=1}^{6}c_{-a,k}((-p/d)^{-k}-p^{-k})$ is congruent to $W(a-p/d)-W(a+p)$, since the other terms of $W$ are $p$-integral and congruent at these two points. This gives
+\begin{equation}\label{eq:TW}
+ T_W(z_d)\equiv T_W(h_d+p)-\sum_{\substack{h_d<a\leq m\\a<p-m}}\bigl(W(a-p/d)-W(a+p)\bigr)\pmod p\,.
+\end{equation}
+For integers $0\leq g<h$ the sum of $(n+u)^{-k}$ over $g<n\leq h$ equals $D_{u,k}(h)-D_{u,k}(g)$ plus the sum of $n^{-k}$, if no denominator vanishes. We apply this to $W$ with $g=h_4+p$ and $h=h_3+p$. The sum of $(n+p)^{-k}$ over $h_4<n\leq h_3$ is congruent to the sum of $n^{-k}$, and $\sum_{|u|<p-m}c_{u,k}$ is congruent to $\sum_{1\leq|u|\leq m}c_{u,k}$. By \cref{eq:sums} and \cref{lem:harmonic} the harmonic sums therefore contribute $75(B_{p-5}-\alpha B_{p-3})\sum_{1\leq|u|\leq m}c_{u,5}$ modulo $p$, where the last sum is $p$-integral, and by \cref{eq:relation} we get
+\begin{equation}\label{eq:shift}
+ \sum_{h_4<n\leq h_3}W(n+p)\equiv T_W(h_3+p)-T_W(h_4+p)+75\beta\sum_{1\leq|u|\leq m}c_{u,5}\pmod p\,.
+\end{equation}
+We insert \cref{eq:TW} for $d=3,4$ into \cref{eq:shift}. Then the numbers $W(a+p)$ cancel against the terms $n=a$ of the sum in \cref{eq:shift}, and by \cref{eq:bilinear} we obtain that $M_m(f,g)-T_P(z_3)+T_P(z_4)$ is congruent to
+\[
+ \sum_{\substack{h_4<a\leq m\\a<p-m}}W(a-p/4)-\sum_{\substack{h_3<a\leq m\\a<p-m}}W(a-p/3)+\sum_{\substack{h_4<n\leq h_3\\n>m\text{ or }n\geq p-m}}W(n+p)\,.
+\]
+For $a<p-m$ we have $W(a-p/d)\equiv R(a-p/d)$, since $a+u$ is prime to $p$ for $|u|\geq p-m$ and so $P(a-p/d)\in p\mathbb Z_{(p)}$. If $n>m$ and $n\leq h_3$, then $p>3m$, so $W=R$ and $W(n+p)\equiv R(n)$. In the remaining case $p-m\leq n\leq h_3$ we put $t=n+pw$. By \cref{lem:local} for $a=n$ the function $P$ is $p$-integral with reduction $\bar R_0+\bar R_{-1}$, so $W=R-P$ is $p$-integral with the constant reduction $\rho$, and its value $W(n+p)$ at $w=1$ is congruent to $\rho$. These $n$ are the $a$ with $\varepsilon_4-\varepsilon_3=1$. Together with \cref{eq:TP} and $\bar f\bar h=\bar R_0+\bar R_{-1}+\rho$ this gives the lemma.
+\end{proof}
+For $d=3,4$ let $A_d$ be the number of integers $a$ with $h_d<a\leq m$ and $a<p-m$, and let $A$ be the number of integers $n>m$ with $h_4<n\leq h_3$.
+\begin{prop}\label{prop:minors}
+Let $p>m$ be a prime satisfying \cref{eq:relation} and let $0\leq\delta<2m$. Then the $p$-adic valuation of every minor of $M_m$ of size $2m-\delta$ is at least
+\[
+ -11c-6A_4-4A_3+\max(0,2m-\delta-2c-A_4-A_3-A)\,.
+\]
+\end{prop}
+\begin{proof}
+Fix the rows and the columns of the minor. Let $\Lambda_1$ be the set of all $f\in\Lambda$ with $\xi_{a,r}=0$ outside these rows and $\Lambda_1'$ the set of all $g\in\Lambda'$ with $\eta_{b,s}=0$ outside these columns. Condition (i) has index at most $p^{5c}$ and (ii) consists of $c/2$ congruences modulo $p$, so $\Lambda_1$ and $\Lambda_1'$ are sublattices of $\mathbb Z_{(p)}^{2m-\delta}$ of index at most $p^{11c/2}$. Let $X$ be the matrix with the entries $M_m(f_i,g_j)$ for bases $f_i$ of $\Lambda_1$ and $g_j$ of $\Lambda_1'$. Then the valuation of the minor is at least that of $\det X$ minus $11c$.
+
+At $t=a-p/d$ with $a<p-m$ all $t+u$ with $u\neq-a$ are prime to $p$ and $t-a=-p/d$. So for $f\in\Lambda$ we have $f(t)\in p^{-2}\mathbb Z_{(p)}$ and $p^2f(t)\equiv d^2\xi_{a,2}$ modulo $p$. For $g\in\Lambda'$ we have $p^2U(t)\equiv d^2$ and $p^2O_{a,2}(t)\equiv-d^2$, and with (i) and \cref{eq:columns} we get $g^*(t)\in p^{-4}\mathbb Z_{(p)}$ and $p^4g^*(t)\equiv-d^4\eta_{a,2}$. In particular,
+\begin{equation}\label{eq:wedge}
+ 16f(a-\tfrac p3)-9f(a-\tfrac p4)\in p^{-1}\mathbb Z_{(p)}\,,\qquad256g^*(a-\tfrac p3)-81g^*(a-\tfrac p4)\in p^{-3}\mathbb Z_{(p)}\,.
+\end{equation}
+Since $\bar f$ and $\bar h$ depend linearly on $f$ and $g$, the sum of the $c/2$ forms $\Phi_a$ in \cref{lem:congruence} has rank at most $2c$ by \cref{lem:rank}. So by \cref{lem:congruence} we can write $X=Y+\sum_{\nu}x_\nu y_\nu^{T}$ with a matrix $Y$ with entries in $p\mathbb Z_{(p)}$ and at most $2c+A_4+A_3+A$ terms of rank one. These are $2c$ terms with $p$-integral vectors $x_\nu,y_\nu$, the $A$ terms with the $p$-integral vectors $(f_i(n))_i$ and $(g_j^*(n))_j$, and for $d=3,4$ and each $a$ counted by $A_d$ the term with the vectors $\pm(f_i(a-p/d))_i$ and $(g_j^*(a-p/d))_j$.
+
+We expand $\det X$ by multilinearity in the columns. By the Cauchy--Binet formula, it becomes a sum over sets $I$ of terms of rank one of products of three minors. The first is a minor of $Y$ of size $2m-\delta-|I|$, whose valuation is at least $\max(0,2m-\delta-2c-A_4-A_3-A)$. Besides it there are a minor of the matrix with the columns $x_\nu$ and a minor of the matrix with the columns $y_\nu$ for $\nu\in I$. If $I$ contains only one term of an $a$ counted by $A_4$, then the two vectors of this term lower the valuation of these two minors by at most $2+4$. When $I$ contains both terms of $a$, we replace in both matrices one of the two columns by the combination in \cref{eq:wedge}, and the valuation is lowered by at most $3+7$. There are $A_3$ values of $a$ with two terms and $A_4-A_3$ values with one term, so the product of the last two minors has valuation at least $-6(A_4-A_3)-10A_3=-6A_4-4A_3$. Together with the $11c$ from the beginning this gives the proposition.
+\end{proof}
+
+\section{The primes \texorpdfstring{$q=24m+1$}{q=24m+1}}\label{sec:seed}
+In this section we show that for a prime $q=24m+1$ satisfying \cref{eq:relation} the matrix $M_m$ has a minor of size at least $2m-5$ which is not divisible by $q$. Put $D(y)=\prod_{a=1}^{m}(y-a^2)$, so that $D(t^2)=\prod_{1\leq|u|\leq m}(t+u)$. We have
+\[
+ E_{a,1}=\frac{-2a}{t^2-a^2}\,,\qquad E_{a,2}=\frac{2(t^2+a^2)}{(t^2-a^2)^2}\,,\qquad O_{a,1}=\frac{2t}{t^2-a^2}\,,\qquad O_{a,2}=\frac{-4at}{(t^2-a^2)^2}\,.
+\]
+So modulo a prime $q>2m$ the $E_{a,r}$ are functions of the form $P(t^2)/D(t^2)^2$ with $\deg P<2m$, and by their principal parts at $t=-a$ they are a basis of the space of these functions. The functions $O_{b,s}$ and $H_{b,s}$ are of the form $tQ(t^2)/D(t^2)^4$ with $\deg Q<4m$.
+\begin{lem}\label{lem:kernel}
+Let $q=24m+1$ be a prime which does not divide the denominator of $\alpha$. Then modulo $q$ the linear combinations of the $H_{b,s}$ which vanish at all integers $6m<n\leq8m$ form a space of dimension at most five.
+\end{lem}
+\begin{proof}
+All functions in this proof have coefficients in $\mathbb F_q$. For $f=P(t^2)/D(t^2)^2$ with $\deg P<2m$ and $h=tQ(t^2)/D(t^2)^4$ with $\deg Q<4m$ let $c_{u,k}$ be the coefficient of $(t+u)^{-k}$ in $fh$. We consider the condition
+\begin{equation}\label{eq:condition}
+ \sum_{1\leq|u|\leq m}(c_{u,3}+15\alpha\,c_{u,5})=0\qquad\text{for all }f\,.
+\end{equation}
+By \cref{lem:sums} it holds for $h=H_{b,s}$, and the $H_{b,s}$ are linearly independent, since for $fh=E_{a,r}H_{b,s}$ the sum of the $c_{u,5}$ is $2J_{(a,r),(b,s)}$. In the proof of \cref{lem:sums} we saw that for $fh=E_{a,r}O_{b,s}$ the left side of \cref{eq:condition} is $2J_{(a,r),(b,s)}$. So \cref{eq:condition} consists of $2m$ linearly independent conditions on the space of the functions $h$, which has dimension $4m$, and the $H_{b,s}$ are a basis of the space of its solutions.
+
+Put $T=t^q-t$. For $1\leq|u|\leq m$ we have $T=(t+u)^q-(t+u)$, so $T^2$ and $T^4$ are congruent to $(t+u)^2$ and $(t+u)^4$ modulo $(t+u)^{q+1}$. Since the poles of $fh$ have order at most six, $c_{u,3}+15\alpha c_{u,5}$ is the residue of $T^2(1+15\alpha T^2)fh$ at $t=-u$. With $y=t^2$ we have $T^2=y(y^{12m}-1)^2$, and $T$ has a simple zero at each $t=-u$. Hence $\Theta=T^2(1+15\alpha T^2)/D(t^2)^2$ is a polynomial in $y$ which is prime to $D$, and
+\[
+ T^2(1+15\alpha T^2)\,fh\,dt=\frac{\Theta(y)P(y)Q(y)}{2D(y)^4}\,dy\,.
+\]
+Each of the residues of the left side at $t=a$ and $t=-a$ equals the residue of the right side at $y=a^2$. So \cref{eq:condition} says that the residues of $\Theta PQ/D^4$ at the zeros of $D$ sum to zero for all $P$ with $\deg P<2m$. Let $C$ be the remainder of $\Theta Q$ modulo $D^4$. Then $CP/D^4$ has the same residues, and they sum to the coefficient of $y^{4m-1}$ in $CP$ if $\deg CP<4m$. If $C$ has degree $e\geq2m$, then for $P=y^{4m-1-e}$ this is the leading coefficient of $C$. Therefore, \cref{eq:condition} is equivalent to
+\begin{equation}\label{eq:remainder}
+ \Theta Q\equiv C\pmod{D^4}\qquad\text{with}\qquad\deg C<2m\,.
+\end{equation}
+Now let $\delta$ be the dimension in the lemma and assume $\delta\geq1$. The integers $n$ with $6m<n\leq8m$ are positive and smaller than $q/2$, and they are not congruent to any $\pm a$ modulo $q$. So a solution $h$ of \cref{eq:condition} which vanishes at these $n$ has $Q=SL$ with $S(y)=\prod_{n=6m+1}^{8m}(y-n^2)$ and $\deg L<2m$, and we can choose $h\neq0$ with $\deg L\leq2m-\delta$. Since $\Theta$ is prime to $D$ and $D^4$ does not divide $Q$, we have $C\neq0$ in \cref{eq:remainder}.
+
+Put $N(t)=D(t^2)^2C(t^2)$. Multiplying \cref{eq:remainder} by $D^2$ gives $N(t)\equiv T^2(1+15\alpha T^2)Q(t^2)$ modulo $D(t^2)^6$, and hence
+\begin{equation}\label{eq:atu}
+ N(t)\equiv(t+u)^2\bigl(1+15\alpha(t+u)^2\bigr)Q(t^2)\pmod{(t+u)^6}\qquad(1\leq|u|\leq m)\,.
+\end{equation}
+Let $u$ be one of the $2m-2$ integers with $1\leq|u|\leq m$ and $1\leq|u-1|\leq m$. Replacing $t$ by $t+1$ in \cref{eq:atu} for $u-1$ shows that $N(t+1)$ is congruent to the right side of \cref{eq:atu} with $Q((t+1)^2)$ in place of $Q(t^2)$. So $N(t+1)Q(t^2)-N(t)Q((t+1)^2)$ is divisible by $(t+u)^6$. Because of
+\[
+ \frac{D((t+1)^2)}{D(t^2)}=\frac{t(t+m+1)}{(t+1)(t-m)}\,,\qquad\frac{S((t+1)^2)}{S(t^2)}=\frac{(t-6m)(t+8m+1)}{(t-8m)(t+6m+1)}
+\]
+we have
+\[
+ N(t+1)Q(t^2)-N(t)Q((t+1)^2)=\frac{D(t^2)^2S(t^2)}{(t+1)^2(t-m)^2(t-8m)(t+6m+1)}\,\Delta(t)\,,
+\]
+where $\Delta(t)$ is the polynomial
+\begin{align*}
+ \Delta(t)={}&t^2(t+m+1)^2(t-8m)(t+6m+1)\,C((t+1)^2)L(t^2)\\
+ &-(t+1)^2(t-m)^2(t-6m)(t+8m+1)\,C(t^2)L((t+1)^2)\,.
+\end{align*}
+The fraction in front of $\Delta(t)$ is a polynomial with a zero of order exactly two at $t=-u$ for each of our $2m-2$ values of $u$. So $\Delta$ has $2m-2$ zeros of order at least four. Its two terms have the same leading coefficient, and thus $\deg\Delta\leq5+2\deg C+2\deg L\leq8m+3-2\delta$. If $\Delta\neq0$, this gives $8m-8\leq8m+3-2\delta$, i.e. $\delta\leq5$.
+
+It remains to exclude $\Delta=0$. In this case the rational function $N(t)/Q(t^2)$ is invariant under $t\mapsto t+1$, and so are its numerator and its monic denominator in lowest terms. A nonconstant polynomial which is invariant under $t\mapsto t+1$ has with each zero $\rho$ the $q$ zeros $\rho,\rho+1,\ldots,\rho+q-1$, so its degree is at least $q$. Since $N(t)$ and $Q(t^2)$ have degree less than $8m<q$, the function $N(t)/Q(t^2)$ is constant. Then $S(t^2)$ divides $D(t^2)^2C(t^2)$, and $S$ divides $C$ since it is prime to $D$. This is not possible because of $C\neq0$ and $\deg C<2m=\deg S$.
+\end{proof}
+\begin{lem}\label{lem:nonzero}
+Let $q=24m+1$ be a prime satisfying \cref{eq:relation}. Then $M_m$ has a square submatrix of size at least $2m-5$ whose determinant is not divisible by $q$.
+\end{lem}
+\begin{proof}
+For $p=q$ we have $h_4=6m$ and $h_3=8m$, and \cref{lem:congruence} for $f=E_{a,r}$ and $g=O_{b,s}$ shows that $M_m$ is congruent modulo $q$ to the product of the transpose of the matrix with the entries $E_{a,r}(n)$ and of the matrix with the entries $H_{b,s}(n)$. Here $n$ runs over the $2m$ integers $6m<n\leq8m$. Their squares are distinct modulo $q$, so the first matrix is invertible by interpolation. By \cref{lem:kernel} the second matrix has rank at least $2m-5$. So $M_m$ has rank at least $2m-5$ modulo $q$, and a matrix of rank $r$ over a field has an invertible square submatrix of size $r$.
+\end{proof}
+
+\section{Proof of the Main Theorem}\label{sec:proof}
+For the primes $p\leq m$ we use the following bound, which needs no assumption on $p$.
+\begin{lem}\label{lem:small}
+Let $N_0$ be a positive integer such that $15\alpha N_0$ and $150\beta N_0$ are integers. For a prime $p$ let $\ell$ be the largest integer with $p^\ell\leq4m+1$. Then every minor of $M_m$ has $p$-adic valuation at least $-10m\ell-2m\,v_p(N_0)$.
+\end{lem}
+\begin{proof}
+For $u\neq v$ the coefficient of $(t+u)^{-k}$ in $(t+u)^{-r}(t+v)^{-s}$ is $(-1)^{r-k}\binom{r+s-k-1}{s-1}(v-u)^{-(r+s-k)}$ for $1\leq k\leq r$. Applying this twice shows that the coefficient of $(t+u)^{-k}$ in a product $(t+u_1)^{-r_1}(t+u_2)^{-r_2}(t+u_3)^{-r_3}$ is an integer combination of products of powers of the inverses of the nonzero differences $u_i-u_j$ with total exponent $r_1+r_2+r_3-k$. For $1\leq|u_i|\leq m$ these differences have absolute value at most $2m$, so their valuation is at most $\ell$. In the same way $\lambda_b$ and $\mu_b$ have valuation at least $-2\ell$ and $-3\ell$, and the terms $d^k(di-1)^{-k}$ of $D_{u,k}(-1/d)$ have valuation at least $-k\ell$ because of $0<|di-1|\leq4m+1$. By \cref{eq:columns} the function $E_{a,r}H_{b,s}$ is the sum of $E_{a,r}UO_{b,s}$, $-\lambda_bE_{a,r}O_{b,s}$, $-15\alpha E_{a,r}O_{b,s}$ and, for $s=2$, of $-\mu_bE_{a,r}O_{b,1}$. So $N_0p^{(r+s+2)\ell}$ times the entry \cref{eq:matrix} is $p$-integral. The lemma follows, since $r$ and $s+2$ sum to $3m$ and $7m$ over the rows and the columns.
+\end{proof}
+\begin{proof}[Proof of the Main Theorem]
+Let $a_0,a_3,a_5$ be rational numbers which are not all zero, and suppose that there are only finitely many primes $p$ as in the Main Theorem. We first assume $a_5\neq0$. Then there is a $p_0$ such that all primes $p>p_0$ satisfy \cref{eq:relation} with the $\alpha,\beta$ of the introduction. By Dirichlet's theorem there are arbitrarily large $m>p_0$ such that $q=24m+1$ is a prime. For these $m$ we take a submatrix $N_m$ of $M_m$ as in \cref{lem:nonzero}, so that $\det N_m\neq0$.
+
+Nonzero differences of the $u$ with $1\leq|u|\leq m$ have absolute value at least $1$, the numbers $\lambda_b$ and $\mu_b$ are bounded, and $D_{u,k}(-1/d)=O(\log(2m))$. With the coefficient formula in the proof of \cref{lem:small} this shows that every entry of $M_m$ is $O(m\log(2m))$. By Hadamard's inequality we get $\log|\det N_m|=O(m\log m)$.
+
+On the other hand, $N_m$ is a minor of $M_m$ of size $2m-\delta$ with $\delta\leq5$. For $p\leq m$ we use \cref{lem:small}. With $\ell$ as there we have $\ell\log p\leq\log(4m+1)$, and $\ell=1$ for $p>\sqrt{4m+1}$. So by the prime number theorem the primes $p\leq m$ contribute at least $-(10+o(1))m^2$ to $\sum_{p\text{ prime}}v_p(\det N_m)\log p$. For $p>m$ we use \cref{prop:minors}. With $x=p/m$ we have $c\leq m\max(0,2-x)+1$, $A_d\leq m\max(0,\min(1,x-1)-x/d)+1$ and $A\leq m\max(0,x/3-\max(1,x/4))+1$. So for $m<p\leq24m$ the valuation of $\det N_m$ at $p$ is at least $m\varphi(p/m)-31$ with
+\[
+ \varphi(x)=\left\{\begin{array}{llll}
+ 13x-24\,,&1\leq x\leq\frac43\,,&\qquad\frac{41}{12}x-10\,,&2\leq x\leq3\,,\\[3pt]
+ \frac{31}{4}x-17\,,&\frac43\leq x\leq\frac32\,,&\qquad\frac{17}{12}x-4\,,&3\leq x\leq4\,,\\[3pt]
+ \frac{53}{12}x-12\,,&\frac32\leq x\leq2\,,&\qquad2-\frac{1}{12}x\,,&4\leq x\leq24\,.
+ \end{array}\right.
+\]
+Notice that for $p>24m$ it is nonnegative, since then $c=A_4=A_3=0$. The integrals of $\varphi$ over these six intervals are $-\frac{53}{18}$, $-\frac{289}{288}$, $-\frac{205}{96}$, $-\frac{35}{24}$, $\frac{23}{24}$ and $\frac{50}{3}$, and their sum is $\frac{121}{12}$. So by the prime number theorem we obtain
+\[
+ \log|\det N_m|=\sum_{p\text{ prime}}v_p(\det N_m)\log p\geq\Bigl(\frac{121}{12}-10-o(1)\Bigr)m^2=\Bigl(\frac1{12}-o(1)\Bigr)m^2\,,
+\]
+which contradicts the upper bound for large $m$.
+
+Now let $a_5=0$. Then $a_3\neq0$, because otherwise $a_0\neq0$ and $a_0\not\equiv0$ modulo all large primes, and with $c_0=-3a_0/a_3$ we have $B_{p-3}\equiv c_0$ modulo $p$ for all sufficiently large primes $p$. Let $K_m$ be the matrix of \cite[Section~3]{B} for the first assertion there, i.e. the matrix with the entries $T_G(-1/3)-T_G(-1/4)$ for $G=E_{a,r}O_{b,s}$. In the proof of \cref{lem:sums} we saw that the coefficients of $(t+u)^{-3}$ in $G$ sum to $2J_{(a,r),(b,s)}$. So by \cref{lem:harmonic} and the argument of \cite[Section~3]{B} the matrix $K_m+10B_{p-3}J$ is, for every prime $p>4m+6$, congruent modulo $p$ to the sum over $h_4<n\leq h_3$ of the matrices with the entries $E_{a,r}(n)O_{b,s}(n)$. If $B_{p-3}\equiv c_0$, then $K_m+10c_0J$ has rank at most $h_3-h_4$ modulo $p$, and for a prime $p=24m+1$ it is invertible modulo $p$ by the proof of \cite[Lemma~3.1]{B}. As in \cite[(4.1)]{B} the primes $4m+6<p<24m$ then show that the numerator of $\det(K_m+10c_0J)$ has logarithm at least $(50/3-o(1))m^2$ for those large $m$ for which $24m+1$ is a prime. In \cite[Section~4]{B} the denominator of $\det K_m$ is bounded through the $p$-adic valuations of the entries, i.e. by multiplying the rows and the columns by powers of $p$ until all entries are $p$-integral. Since $J$ has integer entries, this also makes $K_m+10c_0J$ $p$-integral for every prime $p$ which does not divide the denominator of $10c_0$, and the remaining primes contribute $O(m)$. So the bound \cite[(4.3)]{B} for the denominator and the bound for the absolute value at the end of \cite[Section~4]{B} also hold for $\det(K_m+10c_0J)$, and the logarithm of its numerator is at most $(15+o(1))m^2$. This is a contradiction because of $50/3>15$.
+\end{proof}
+
+\section*{AI disclosure}
+This is an AI-generated research note. ChatGPT-6.2 Astra developed the proof of the Main Theorem. Claude Fable 5.2 checked the argument and drafted the note. The determinant method is due to Matsusaka \cite{M}, and the matrix $M_m$ is a modification of the matrix of \cite{B}. Claude Opus 5.5 formalized the Main Theorem in Lean~4 with Mathlib, see \url{https://github.com/henrik3141/FiniteMZVLinearIndependenceLean}. Lean checks the complete proof of the Main Theorem, stated with the Bernoulli numbers of Mathlib, and this proof uses only the standard axioms of Lean. In \Cref{sec:seed} the formal proof uses a minor of size at least $2m-6$, and for $a_5=0$ it adapts the Lean formalization of \cite{B}, which works with the interval $2m<n\leq p/6$.
+
+\begin{thebibliography}{KZ}
+\bibitem[B]{B} H.~Bachmann, \href{https://www.henrikbachmann.com/uploads/7/7/6/3/77634444/nonwolstenholmeprimes.pdf}{\textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}}, preprint (2026).
+\bibitem[KZ]{KZ} M.~Kaneko and D.~Zagier, \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/FMZV.pdf}{\textit{Finite multiple zeta values}}, to appear in the Proceedings of the 17th MSJ-SI Conference on Modular Forms and Multiple Zeta Values.
+\bibitem[M]{M} T.~Matsusaka, \href{https://drive.google.com/file/d/1bRca-tEwQW5aieYNZTHlYkLCfMHmjEBb/view?usp=share_link}{\textit{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}}, preprint (2026).
+\end{thebibliography}
+\end{document}
